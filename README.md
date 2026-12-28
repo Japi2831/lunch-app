@@ -1,11 +1,12 @@
-# Lunch App
+# Lunch app
 
-A one-page web app you can add to your phone's home screen. The lunches shown
-are made-up sample data. There is no database, login or AI.
+A one-page web app you can add to your phone's home screen. It suggests
+vegetarian, dairy-free lunches near Penn Station and Bryant Park, using each
+restaurant's own published nutrition numbers. There is no database, login or AI.
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 20.9 or newer.
+You need [Node.js](https://nodejs.org) 22.18 or newer.
 
 ```bash
 npm install
@@ -22,8 +23,9 @@ Then open http://localhost:3000.
 | To change | Edit |
 | --- | --- |
 | App name and tagline | `app.config.ts` |
-| Sample lunches | `data/sample-lunches.ts` |
-| Page layout | `app/page.tsx` |
+| Restaurants, dishes and nutrition | `data/dishes.ts` |
+| How picks are ranked | `data/picks.ts` |
+| Page layout | `app/page.tsx` and `app/lunch-list.tsx` |
 | Colours and spacing | `app/globals.css` |
 | Install settings | `app/manifest.ts` |
 | Icons | `public/icons/` and `app/apple-icon.png` (`icon.svg` is the original drawing) |
@@ -31,8 +33,14 @@ Then open http://localhost:3000.
 ## Check it before publishing
 
 ```bash
+npm run check
+```
+
+```bash
 npm run build
 ```
+
+GitHub runs both of these on every pull request.
 
 ## Add it to your phone
 

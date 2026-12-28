@@ -4,8 +4,8 @@ Every agent working on this app must follow these rules.
 
 ## What the app is for
 
-- The app helps one person choose a weekday lunch near W 34th St in New York,
-  in under 30 seconds.
+- The app helps one person choose a weekday lunch near Penn Station or
+  Bryant Park in New York, in under 30 seconds.
 - Design for phone screens first.
 - The app name and tagline live only in `app.config.ts`. Everywhere else in the
   app must read them from there.
@@ -26,6 +26,6 @@ Every agent working on this app must follow these rules.
 ## Working with the owner
 
 - Ask before adding a database, login, paid service or new package.
-- Run `npm run build` and check that it passes before saying the work is done.
-  If it fails, say so.
+- Run `npm run check` and `npm run build`, and check that both pass before
+  saying the work is done. If either fails, say so.
 - Explain things in plain language. The owner is new to coding.
