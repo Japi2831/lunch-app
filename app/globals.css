@@ -169,3 +169,121 @@ summary {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Estimator lab (experimental page at /lab) */
+.lab-note,
+.lab-next,
+.lab-warning {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: #ffe9a8;
+  color: var(--text);
+}
+
+.lab-next {
+  background: var(--card);
+  border: 1.5px solid var(--green);
+}
+
+.lab-warning {
+  background: #ffd9d0;
+}
+
+.lab-hint {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.lab-dish {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.lab-dish select {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--green);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.ranges {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranges button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1.5px solid transparent;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ranges button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--card);
+}
+
+.range-name em {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.range-value {
+  font-weight: 700;
+}
+
+.range-bar {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: #dde3da;
+}
+
+.range-bar i,
+.range-bar b {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.range-bar i {
+  border-radius: 0.25rem;
+  background: var(--green);
+}
+
+.range-bar b {
+  width: 2px;
+  background: #ffffff;
+}
+
+.lab-question {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.lab-question legend {
+  font-weight: 600;
+}
+
+.lab-question .choices {
+  margin-top: 0.5rem;
+}

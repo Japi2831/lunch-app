@@ -60,3 +60,22 @@ test("known totals, worked out by hand from the guides", () => {
   assert.deepEqual(get("chipotle-sofritas-double-beans"), { calories: 450, saturatedFat: 1.5, sodium: 1390, fiber: 20, protein: 25 });
   assert.deepEqual(get("just-salad-vegan-chipotle-wrap"), { calories: 605, saturatedFat: 5, sodium: 1110, fiber: 42, protein: 28 });
 });
+
+test("estimator: ranges are valid, repeatable and move the right way", async () => {
+  const { estimate, nextQuestions, nutrientIds, recipes } = await import("../data/estimator.ts");
+  for (const r of Object.keys(recipes)) {
+    const e = estimate(r);
+    assert.deepEqual(e, estimate(r), `${r} should repeat exactly`);
+    for (const k of nutrientIds)
+      assert.ok(e[k].low >= 0 && e[k].low < e[k].high && e[k].middle >= e[k].low && e[k].middle <= e[k].high, `${r} ${k}`);
+    assert.ok(estimate(r, { size: "large" }).protein.low > estimate(r, { size: "small" }).protein.high * 0.9, r);
+    assert.ok(estimate(r, { fatType: "ghee" }).saturatedFat.middle > 2 * estimate(r, { fatType: "oil" }).saturatedFat.middle, r);
+    assert.ok(estimate(r, { salt: "heavy" }).sodium.middle > estimate(r, { salt: "light" }).sodium.middle, r);
+    assert.equal(nextQuestions(r, {}, "saturatedFat")[0].id, "fatType", r);
+    assert.equal(nextQuestions(r, {}, "protein")[0].id, "size", r);
+  }
+});
+
+test("no estimated dish is in the live lunch list", () => {
+  assert.doesNotMatch(JSON.stringify([dishes, restaurants]), /estimat/i);
+});
